@@ -479,7 +479,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 @media (max-width:760px){
  .ovl{align-items:flex-end;padding:0}
  .popsz{transform:none;width:100%}
- .pop{width:100%;grid-template-columns:1fr;border-radius:28px 28px 0 0;max-height:60vh;overflow-y:auto;transform:translateY(100%);filter:none}
+ .pop{width:100%;grid-template-columns:1fr;border-radius:28px 28px 0 0;max-height:90vh;overflow-y:auto;transform:translateY(100%);filter:none}
  .pv{min-height:0;padding:30px 24px 26px;flex-direction:row;gap:20px;text-align:left}
  .seal{width:120px;height:120px;flex:none;box-shadow:0 0 0 6px rgba(212,255,58,.15),0 16px 30px rgba(0,0,0,.4)}
  .seal .n{font-size:58px;letter-spacing:-3px}.seal .m{font-size:12px}.seal .fr{font-size:9px;padding:4px 8px;margin-top:5px;letter-spacing:2px}.seal:after{inset:-9px}
@@ -772,7 +772,7 @@ window.addEventListener('hashchange',route);route();
 const ovl=document.getElementById('ovl'),otab=document.getElementById('otab');
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
 let shown=!!ss.get('ja_offer'),last=null;
-const fitPop=()=>{const z=document.getElementById('popsz');if(innerWidth<=760){z.style.removeProperty('--ps');return}const pop=z.firstElementChild;const w=pop.offsetWidth,h=pop.offsetHeight;const sc=Math.min(innerWidth*.6/w,innerHeight*.6/h,1);z.style.setProperty('--ps',sc.toFixed(3))};addEventListener('resize',fitPop);
+const fitPop=()=>{const z=document.getElementById('popsz');if(innerWidth<=760){z.style.removeProperty('--ps');return}const pop=z.firstElementChild;const w=pop.offsetWidth,h=pop.offsetHeight;const sc=Math.min(innerWidth*.9/w,innerHeight*.9/h,1.15);z.style.setProperty('--ps',sc.toFixed(3))};addEventListener('resize',fitPop);
 function openPop(){if(ovl.classList.contains('show'))return;fitPop();last=document.activeElement;ovl.classList.add('show');ovl.setAttribute('aria-hidden','false');otab.classList.remove('show');document.body.style.overflow='hidden';
  const n=document.getElementById('psave'),t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0-500)/1200);n.textContent=k<0?0:Math.round(135*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
  setTimeout(()=>ovl.querySelector('.pcta').focus({preventScroll:true}),400);shown=true;ss.set('ja_offer','1')}
