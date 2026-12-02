@@ -772,7 +772,7 @@ window.addEventListener('hashchange',route);route();
 const ovl=document.getElementById('ovl'),otab=document.getElementById('otab');
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
 let shown=!!ss.get('ja_offer'),last=null;
-const fitPop=()=>{const z=document.getElementById('popsz');if(innerWidth<=760){z.style.removeProperty('--ps');return}const pop=z.firstElementChild;const w=pop.offsetWidth,h=pop.offsetHeight;const sc=Math.min(innerWidth*.9/w,innerHeight*.9/h,1.15);z.style.setProperty('--ps',sc.toFixed(3))};addEventListener('resize',fitPop);
+const fitPop=()=>{const z=document.getElementById('popsz');if(innerWidth<=760){z.style.removeProperty('--ps');return}const pop=z.firstElementChild;const w=pop.offsetWidth,h=pop.offsetHeight;const sc=Math.min(innerWidth*.9/w,innerHeight*.9/h,1.5);z.style.setProperty('--ps',sc.toFixed(3))};addEventListener('resize',fitPop);
 function openPop(){if(ovl.classList.contains('show'))return;fitPop();last=document.activeElement;ovl.classList.add('show');ovl.setAttribute('aria-hidden','false');otab.classList.remove('show');document.body.style.overflow='hidden';
  const n=document.getElementById('psave'),t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0-500)/1200);n.textContent=k<0?0:Math.round(135*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
  setTimeout(()=>ovl.querySelector('.pcta').focus({preventScroll:true}),400);shown=true;ss.set('ja_offer','1')}
