@@ -432,7 +432,9 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 /* ================= SALES POPUP ================= */
 .ovl{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(4,10,26,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 .ovl.show{opacity:1;visibility:visible}
-.pop{position:relative;width:min(880px,100%);display:grid;grid-template-columns:1fr 1.1fr;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 60px 120px rgba(0,0,0,.5);transform:translateY(40px) scale(.92);opacity:0;filter:blur(8px);transition:transform .7s cubic-bezier(.2,1.2,.3,1),opacity .5s,filter .5s}
+.popsz{transform:scale(var(--ps,1));transform-origin:center;flex:none}
+.ovl{overflow:hidden}
+.pop{position:relative;width:880px;max-width:none;display:grid;grid-template-columns:1fr 1.1fr;border-radius:32px;overflow:hidden;background:#fff;box-shadow:0 60px 120px rgba(0,0,0,.5);transform:translateY(40px) scale(.92);opacity:0;filter:blur(8px);transition:transform .7s cubic-bezier(.2,1.2,.3,1),opacity .5s,filter .5s}
 .ovl.show .pop{transform:none;opacity:1;filter:none}
 .pv{position:relative;background:radial-gradient(420px 320px at 30% 20%,#1D4FD6,transparent 65%),var(--navy);color:#fff;padding:40px 34px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;overflow:hidden;min-height:440px}
 .pv .gridbg{opacity:.8}
@@ -476,7 +478,8 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .otab small{display:block;font-size:11px;color:#A9B8DA;font-weight:600}
 @media (max-width:760px){
  .ovl{align-items:flex-end;padding:0}
- .pop{grid-template-columns:1fr;border-radius:28px 28px 0 0;max-height:92vh;overflow-y:auto;transform:translateY(100%);filter:none}
+ .popsz{transform:none;width:100%}
+ .pop{width:100%;grid-template-columns:1fr;border-radius:28px 28px 0 0;max-height:60vh;overflow-y:auto;transform:translateY(100%);filter:none}
  .pv{min-height:0;padding:30px 24px 26px;flex-direction:row;gap:20px;text-align:left}
  .seal{width:120px;height:120px;flex:none;box-shadow:0 0 0 6px rgba(212,255,58,.15),0 16px 30px rgba(0,0,0,.4)}
  .seal .n{font-size:58px;letter-spacing:-3px}.seal .m{font-size:12px}.seal .fr{font-size:9px;padding:4px 8px;margin-top:5px;letter-spacing:2px}.seal:after{inset:-9px}
@@ -673,7 +676,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 
 <!-- ================= SALES POPUP ================= -->
 <div class="ovl" id="ovl" role="dialog" aria-modal="true" aria-labelledby="pt" aria-hidden="true">
- <div class="pop">
+ <div class="popsz" id="popsz"><div class="pop">
   <div class="pv"><div class="gridbg"></div><div class="burst"></div>
    <i class="spark" style="left:16%;top:18%"></i><i class="spark" style="left:82%;top:24%;animation-delay:.7s"></i><i class="spark" style="left:12%;top:74%;animation-delay:1.4s"></i><i class="spark" style="left:86%;top:78%;animation-delay:2.1s;background:var(--cyan)"></i>
    <div class="seal"><div class="n">3</div><div class="m">MONTHS</div><div class="fr">FREE</div></div>
@@ -691,6 +694,7 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
    <p class="pfine">Single line only. Offer applies to Unlimited Enhanced Select℠ with $135 prepayment. Taxes &amp; fees extra; restrictions apply. Offer set by AT&amp;T and may change.</p>
   </div>
  </div>
+</div>
 </div>
 <button class="otab" id="otab" aria-label="Open offer"><span class="g">FREE</span><span>3 months free<small>On unlimited 5G</small></span></button>
 
@@ -768,7 +772,8 @@ window.addEventListener('hashchange',route);route();
 const ovl=document.getElementById('ovl'),otab=document.getElementById('otab');
 const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{sessionStorage.setItem(k,v)}catch(e){}}};
 let shown=!!ss.get('ja_offer'),last=null;
-function openPop(){if(ovl.classList.contains('show'))return;last=document.activeElement;ovl.classList.add('show');ovl.setAttribute('aria-hidden','false');otab.classList.remove('show');document.body.style.overflow='hidden';
+const fitPop=()=>{const z=document.getElementById('popsz');if(innerWidth<=760){z.style.removeProperty('--ps');return}const pop=z.firstElementChild;const w=pop.offsetWidth,h=pop.offsetHeight;const sc=Math.min(innerWidth*.6/w,innerHeight*.6/h,1);z.style.setProperty('--ps',sc.toFixed(3))};addEventListener('resize',fitPop);
+function openPop(){if(ovl.classList.contains('show'))return;fitPop();last=document.activeElement;ovl.classList.add('show');ovl.setAttribute('aria-hidden','false');otab.classList.remove('show');document.body.style.overflow='hidden';
  const n=document.getElementById('psave'),t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0-500)/1200);n.textContent=k<0?0:Math.round(135*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st);
  setTimeout(()=>ovl.querySelector('.pcta').focus({preventScroll:true}),400);shown=true;ss.set('ja_offer','1')}
 function closePop(){if(!ovl.classList.contains('show'))return;ovl.classList.remove('show');ovl.setAttribute('aria-hidden','true');document.body.style.overflow='';setTimeout(()=>{if(!location.hash.startsWith('#get'))otab.classList.add('show')},700);if(last&&last.focus)last.focus({preventScroll:true})}
