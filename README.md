@@ -1,6 +1,5 @@
 # Jack Antoine · AT&T Prepaid website
 
-Single-page site (`index.html`) with Home, Plans & FAQ and Get your plan views.
-Hosted on Netlify: every push to `main` deploys automatically.
+Live: https://olonadeabiodun44-glitch.github.io/jack-antoine-website/
 
-Edit `index.html`, commit, push, and the live site updates.
+Edit `index.html`, commit and push to `main`; GitHub Pages republishes automatically (about a minute).
